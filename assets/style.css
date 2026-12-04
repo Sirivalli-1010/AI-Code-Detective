@@ -1,0 +1,44 @@
+/* Dashboard improvements */
+
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+h1, h2, h3 {
+    font-weight: 700;
+}
+
+div[data-testid="stMetric"] {
+    background: rgba(99, 102, 241, 0.10);
+    border: 1px solid rgba(129, 140, 248, 0.25);
+    padding: 18px;
+    border-radius: 14px;
+}
+
+div[data-testid="stMetricValue"] {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: 12px;
+}
+
+.stButton > button {
+    border-radius: 9px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.stButton > button:hover {
+    transform: translateY(-2px);
+}
+
+section[data-testid="stSidebar"] {
+    border-right: 1px solid rgba(129, 140, 248, 0.15);
+}
+
+.stTabs [data-baseweb="tab"] {
+    font-weight: 600;
+}

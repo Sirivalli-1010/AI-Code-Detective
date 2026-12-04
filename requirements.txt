@@ -1,0 +1,8 @@
+streamlit
+streamlit-ace
+google-genai
+python-dotenv
+pandas
+pygments
+pytest
+reportlab
