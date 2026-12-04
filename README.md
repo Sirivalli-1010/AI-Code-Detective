@@ -65,7 +65,7 @@ Add:
 
 ```env
 GEMINI_API_KEY=your_actual_api_key
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
 Never upload your actual API key to GitHub.
