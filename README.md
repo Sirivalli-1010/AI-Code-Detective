@@ -1,39 +1,139 @@
-# AI Code Detective
+# 🔍 AI Code Detective
 
-AI Code Detective is an AI-powered programming assistant that helps students and developers understand, debug, and improve their source code.
+### AI-Powered Code Analysis, Debugging & Optimization Assistant
 
-## Features
+AI Code Detective is an intelligent programming assistant designed to help students and developers understand, debug, and improve their source code. It uses Google Gemini AI to provide code explanations, identify potential errors, suggest corrections, estimate algorithm complexity, and recommend code improvements.
 
-- Line-by-line code explanation
-- AI-assisted error detection
-- Corrected code suggestions
-- Time and space complexity estimation
-- Heuristic code quality scoring
-- Code optimization suggestions
-- Support for Python, Java, C, C++, and JavaScript
-- Built-in programming templates
-- Original and corrected code comparison
-- Analysis history using SQLite
-- PDF analysis reports
+🌐 **Live Demo:** https://ai-code-detective.streamlit.app/
 
-## Technology Stack
+---
 
-| Component | Technology |
+## 🚀 Key Features
+
+| Feature | Description |
 |---|---|
-| Frontend | Streamlit |
-| Backend | Python |
-| AI Integration | Google Gemini API |
-| Database | SQLite |
-| Code Editor | Streamlit Ace |
-| PDF Reports | ReportLab |
-| Testing | Pytest |
+| 📝 Line-by-Line Explanation | Understand what each line of code does. |
+| 🐛 Error Detection | Identify syntax errors and potential programming mistakes. |
+| 🔧 Code Correction | Generate corrected code with explanations. |
+| ⏱️ Complexity Analysis | Estimate time and space complexity. |
+| ⚡ Code Optimization | Receive suggestions to improve code quality. |
+| 📊 Code Quality Score | Evaluate code using heuristic quality checks. |
+| 💻 Multi-Language Support | Analyze Python, Java, C, C++, and JavaScript. |
+| 📚 Code Templates | Start with ready-to-use programming examples. |
+| 📂 Analysis History | Save and revisit previous analyses. |
+| 🔄 Code Comparison | Compare original and corrected code. |
+| 📄 PDF Reports | Download analysis results as PDF documents. |
 
-## Project Setup
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core application logic |
+| Streamlit | Interactive web interface |
+| Google Gemini API | AI-powered code analysis |
+| SQLite | Analysis history storage |
+| Streamlit Ace | Interactive code editor |
+| ReportLab | PDF report generation |
+| Pytest | Automated testing |
+
+---
+
+## 🏗️ System Architecture
+
+```text
+             USER
+               |
+               v
+       STREAMLIT INTERFACE
+               |
+               v
+         CODE EDITOR
+               |
+               v
+        INPUT VALIDATION
+               |
+               v
+        AI ANALYSIS ENGINE
+          (Gemini API)
+               |
+       +-------+-------+
+       |       |       |
+       v       v       v
+   EXPLANATION ERRORS COMPLEXITY
+       |       |       |
+       +-------+-------+
+               |
+               v
+       CORRECTED CODE
+               |
+               v
+       QUALITY ANALYSIS
+               |
+        +------+------+
+        |             |
+        v             v
+     SQLITE        PDF REPORT
+     HISTORY       GENERATION
+```
+
+---
+
+## 📁 Project Structure
+
+```text
+AI-Code-Detective/
+│
+├── app.py
+├── config.py
+├── requirements.txt
+├── README.md
+├── .env.example
+├── .gitignore
+│
+├── modules/
+│   ├── __init__.py
+│   ├── ai_engine.py
+│   └── static_validator.py
+│
+├── components/
+│   ├── __init__.py
+│   ├── sidebar.py
+│   ├── editor.py
+│   ├── results.py
+│   ├── comparison.py
+│   └── dashboard.py
+│
+├── database/
+│   ├── __init__.py
+│   └── db_manager.py
+│
+├── utils/
+│   ├── __init__.py
+│   ├── code_templates.py
+│   ├── quality_scorer.py
+│   └── pdf_report.py
+│
+├── assets/
+│   └── style.css
+│
+└── tests/
+    ├── test_ai_engine.py
+    ├── test_static_validator.py
+    ├── test_quality_scorer.py
+    ├── test_database.py
+    └── test_code_templates.py
+```
+
+---
+
+## ⚙️ Installation and Setup
 
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/Sirivalli-1010/AI-Code-Detective
 cd AI-Code-Detective
 ```
 
@@ -57,18 +157,20 @@ Windows PowerShell:
 python -m pip install -r requirements.txt
 ```
 
-### 5. Configure Gemini API
+### 5. Configure the Gemini API
 
-Create a `.env` file in the project root.
-
-Add:
+Create a `.env` file in the root directory.
 
 ```env
 GEMINI_API_KEY=your_actual_api_key
 GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
-Never upload your actual API key to GitHub.
+Get your API key from:
+
+https://aistudio.google.com/apikey
+
+**Security:** Never upload your `.env` file or expose your API key publicly.
 
 ### 6. Run the application
 
@@ -78,70 +180,95 @@ python -m streamlit run app.py
 
 Open the local URL displayed in your terminal.
 
-## Run Tests
+---
+
+## 🧪 Running Tests
+
+Run the automated test suite:
 
 ```bash
 python -m pytest tests -v
 ```
 
-## Project Structure
+Run tests with a concise summary:
 
-```text
-AI-Code-Detective/
-│
-├── app.py
-├── config.py
-├── requirements.txt
-├── README.md
-├── .env
-├── .env.example
-│
-├── modules/
-│   ├── ai_engine.py
-│   └── static_validator.py
-│
-├── components/
-│   ├── sidebar.py
-│   ├── editor.py
-│   ├── results.py
-│   ├── comparison.py
-│   └── dashboard.py
-│
-├── database/
-│   └── db_manager.py
-│
-├── utils/
-│   ├── code_templates.py
-│   ├── quality_scorer.py
-│   └── pdf_report.py
-│
-├── assets/
-│   └── style.css
-│
-└── tests/
-    ├── test_ai_engine.py
-    ├── test_static_validator.py
-    ├── test_quality_scorer.py
-    ├── test_database.py
-    └── test_code_templates.py
+```bash
+python -m pytest tests -q
 ```
 
-## Limitations
+---
 
-- AI-generated explanations and corrected code should be reviewed before use.
-- Complexity analysis is an estimate and depends on the algorithm and input assumptions.
-- The quality score is based on heuristic checks, not an industry-standard code-quality measurement.
-- The application does not execute arbitrary user-submitted programs.
+## 🌐 Deployment
 
-## Future Enhancements
+The application is designed for deployment using Streamlit Community Cloud.
 
-- User authentication
-- More programming languages
-- GitHub repository analysis
-- Advanced static code analysis
-- Collaborative code review
-- Cloud deployment
+1. Push the project to GitHub.
+2. Open https://share.streamlit.io/
+3. Connect your GitHub repository.
+4. Select `app.py` as the main application file.
+5. Add `GEMINI_API_KEY` and `GEMINI_MODEL` under Streamlit app secrets.
+6. Deploy the application.
 
-## Project Goal
+Live application:
 
-To make programming easier to understand by combining AI-powered explanations, debugging assistance, and code improvement suggestions in one accessible platform.
+https://ai-code-detective.streamlit.app/
+
+---
+
+## 🔐 Security Considerations
+
+- API credentials are stored in environment variables or deployment secrets.
+- `.env` files must be excluded from Git.
+- User-submitted programs are not executed by the application.
+- Compiler-based syntax checks are not a secure sandbox.
+- AI-generated corrections should be reviewed before use.
+
+---
+
+## ⚠️ Limitations
+
+- AI-generated explanations and corrections may occasionally be inaccurate.
+- Complexity analysis is an estimate based on the supplied code and assumptions.
+- Code quality scoring uses heuristic checks and is not an industry-standard metric.
+- Local compiler validation depends on the required compiler being installed.
+- JavaScript does not currently have a dedicated local syntax validator in this implementation.
+
+---
+
+## 🔮 Future Enhancements
+
+- User authentication and personalized dashboards.
+- GitHub repository integration.
+- Advanced static code analysis.
+- Support for additional programming languages.
+- Interactive debugging assistance.
+- Collaborative code review.
+- Cloud-based analysis history.
+
+---
+
+## 🎯 Project Objective
+
+The objective of AI Code Detective is to make programming easier to understand by combining artificial intelligence, debugging assistance, and code optimization in one accessible platform.
+
+It aims to help learners move beyond simply writing code toward understanding how their programs work and how they can improve them.
+
+---
+
+## 📸 Application Preview
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Code Analyzer
+![Code Analyzer](screenshots/code-analyzer.png)
+
+### Analysis Results
+![Analysis Results](screenshots/analysis-results.png)
+
+
+## 👩‍💻 Author
+
+Developed as an AI-powered programming assistance project.
+
+**AI Code Detective — Understand. Debug. Optimize.**
